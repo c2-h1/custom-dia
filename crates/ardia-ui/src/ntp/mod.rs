@@ -56,13 +56,12 @@ pub fn mark_image() -> Arc<Image> {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MarkLayer {
-    Sun,
     Back,
     Front,
 }
 
 impl MarkLayer {
-    pub const PAINT_ORDER: [MarkLayer; 3] = [MarkLayer::Sun, MarkLayer::Back, MarkLayer::Front];
+    pub const PAINT_ORDER: [MarkLayer; 2] = [MarkLayer::Back, MarkLayer::Front];
 }
 
 macro_rules! mark_bytes {
@@ -70,7 +69,6 @@ macro_rules! mark_bytes {
         fn mark_bytes(color: ProfileColor, layer: MarkLayer) -> &'static [u8] {
             match (color, layer) {
                 $(
-                    (ProfileColor::$color, MarkLayer::Sun) => include_bytes!(concat!("../../assets/ntp-mark/", $name, "-sun.png")),
                     (ProfileColor::$color, MarkLayer::Back) => include_bytes!(concat!("../../assets/ntp-mark/", $name, "-back.png")),
                     (ProfileColor::$color, MarkLayer::Front) => include_bytes!(concat!("../../assets/ntp-mark/", $name, "-front.png")),
                 )+
@@ -198,13 +196,11 @@ pub fn geometry_with_heading(page: Rect, heading: bool, under: f32) -> NtpGeomet
     }
 }
 
-pub const SUN_DRIFT: f32 = 6.0;
 pub const INTRO_SPRING: Spring = Spring::SMOOTH;
 pub const INTRO_LENGTH: f64 = 1.6;
 
 pub fn intro_layer(layer: MarkLayer) -> (f32, f64) {
     match layer {
-        MarkLayer::Sun => (80.0, 0.25),
         MarkLayer::Back => (46.0, 0.17),
         MarkLayer::Front => (48.0, 0.08),
     }
@@ -213,12 +209,7 @@ pub fn intro_layer(layer: MarkLayer) -> (f32, f64) {
 pub fn intro_offsets(layer: MarkLayer, seconds: f64) -> (f32, f32) {
     let (hidden, delay) = intro_layer(layer);
     let rise = 1.0 - INTRO_SPRING.value(seconds - delay, 0.0) as f32;
-    let drift = if layer == MarkLayer::Sun {
-        SUN_DRIFT * (1.0 - INTRO_SPRING.value(seconds - 0.25, 0.0) as f32)
-    } else {
-        0.0
-    };
-    (drift, hidden * rise)
+    (0.0, hidden * rise)
 }
 
 const MAX_INTRO_STARTS: usize = 256;
@@ -549,7 +540,7 @@ mod tests {
     }
 
     #[test]
-    fn every_profile_colour_has_all_three_mark_layers() {
+    fn every_profile_colour_has_every_mark_layer() {
         for color in ProfileColor::ALL {
             for layer in MarkLayer::PAINT_ORDER {
                 let bytes = mark_bytes(color, layer);
@@ -561,10 +552,6 @@ mod tests {
 
     #[test]
     fn the_mark_layers_rise_in_order_and_settle() {
-        let (_, sun_start) = intro_offsets(MarkLayer::Sun, 0.0);
-        assert_eq!(sun_start, 80.0);
-        let (drift, _) = intro_offsets(MarkLayer::Sun, 0.0);
-        assert_eq!(drift, SUN_DRIFT);
         let (_, front) = intro_offsets(MarkLayer::Front, 0.2);
         let (_, back) = intro_offsets(MarkLayer::Back, 0.2);
         assert!(front < 48.0 && back > front * 0.5);

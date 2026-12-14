@@ -76,43 +76,6 @@ fn divider_button(
         .into_any_element()
 }
 
-pub const DASH: f32 = 3.0;
-
-pub fn dash_starts(width: f32, dash: f32) -> Vec<f32> {
-    if dash <= 0.0 {
-        return Vec::new();
-    }
-    let mut out = Vec::new();
-    let mut x = 0.0;
-    while x < width {
-        out.push(x);
-        x += dash * 2.0;
-    }
-    out
-}
-
-fn dashes(color: gpui::Hsla) -> AnyElement {
-    gpui::canvas(
-        |_, _, _| {},
-        move |bounds, _, window, _| {
-            let dash = crate::scale::px(DASH);
-            let width = f32::from(bounds.size.width);
-            for start in dash_starts(width, f32::from(dash)) {
-                let w = (width - start).min(f32::from(dash));
-                window.paint_quad(gpui::fill(
-                    gpui::Bounds::new(
-                        gpui::point(bounds.origin.x + gpui::px(start), bounds.origin.y),
-                        gpui::size(gpui::px(w), bounds.size.height),
-                    ),
-                    color,
-                ));
-            }
-        },
-    )
-    .size_full()
-    .into_any_element()
-}
-
 pub fn reveal_when(slot: gpui::Div, shown: bool) -> gpui::Div {
     slot.when(!shown, |slot| slot.w(px(0.)).overflow_hidden().opacity(0.))
 }
@@ -323,7 +286,7 @@ pub fn clear_divider(c: &Chrome, profile: &ardia_state::ProfileId, clearable: us
                 .flex_1()
                 .h(px(1.))
                 .overflow_hidden()
-                .child(dashes(c.p.divider)),
+                .bg(c.p.divider),
         )
         .when(tidy || clear, |this| {
             this.child(
@@ -348,13 +311,3 @@ pub fn clear_divider(c: &Chrome, profile: &ardia_state::ProfileId, clearable: us
         .into_any_element()
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn dashes_run_three_on_three_off() {
-        assert_eq!(dash_starts(14.0, 3.0), vec![0.0, 6.0, 12.0]);
-        assert!(dash_starts(10.0, 0.0).is_empty());
-    }
-}

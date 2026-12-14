@@ -1,108 +1,15 @@
 {
-  "fill-specializations": [
-    {
-      "value": {
-        "linear-gradient": [
-          "srgb:0.06667,0.18824,0.16471,1.00000",
-          "srgb:0.02745,0.09412,0.07843,1.00000"
-        ],
-        "orientation": {
-          "start": {
-            "x": 0.5,
-            "y": 0
-          },
-          "stop": {
-            "x": 0.5,
-            "y": 1
-          }
-        }
-      }
-    },
-    {
-      "appearance": "dark",
-      "value": {
-        "linear-gradient": [
-          "srgb:0.06667,0.18824,0.16471,1.00000",
-          "srgb:0.02745,0.09412,0.07843,1.00000"
-        ],
-        "orientation": {
-          "start": {
-            "x": 0.5,
-            "y": 0
-          },
-          "stop": {
-            "x": 0.5,
-            "y": 1
-          }
-        }
-      }
-    }
-  ],
+  "fill": {
+    "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+  },
   "groups": [
     {
-      "name": "sun",
+      "name": "cat",
       "layers": [
         {
-          "name": "sun",
+          "name": "cat",
           "glass": false,
-          "image-name": "sun.png"
-        }
-      ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
-      },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "name": "front",
-      "layers": [
-        {
-          "name": "front",
-          "glass": false,
-          "image-name": "front.png"
-        }
-      ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
-      },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "name": "back",
-      "layers": [
-        {
-          "name": "back",
-          "glass": false,
-          "image-name": "back.png"
-        }
-      ],
-      "shadow": {
-        "kind": "none",
-        "opacity": 0.5
-      },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "name": "board",
-      "layers": [
-        {
-          "name": "board",
-          "glass": false,
-          "image-name": "board.png"
+          "image-name": "cat.png"
         }
       ],
       "shadow": {
@@ -117,8 +24,9 @@
     }
   ],
   "supported-platforms": {
-    "squares": [
-      "macOS"
-    ]
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
   }
 }
